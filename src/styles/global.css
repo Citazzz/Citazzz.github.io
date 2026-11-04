@@ -24,12 +24,6 @@
 }
 
 @layer base {
-  /* 强制隐藏系统光标 (配合之前的 CustomCursor) */
-  @media (pointer: fine) {
-    html, body, * { cursor: none !important; }
-    input, textarea, [contenteditable="true"] { cursor: text !important; }
-  }
-
   body {
     @apply bg-rhine-bg text-rhine-dark font-sans overflow-x-hidden;
     

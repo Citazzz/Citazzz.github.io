@@ -30,7 +30,7 @@ const isActive = (path: string) => {
                 { name: 'ARCHIVES', path: '/blog', id: '02' },
                 { name: 'PROFILE', path: '/profile', id: '03' }
             ].map(item => (
-                <a href={item.path} class="group block relative pl-8 py-3 cursor-none">
+                <a href={item.path} class="group block relative pl-8 py-3">
                     <!-- 激活状态指示灯 -->
                     <div class={`absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive(item.path) ? 'bg-rhine-green shadow-[0_0_8px_#8cc63f]' : 'bg-gray-300 group-hover:bg-gray-400'}`}></div>
                     

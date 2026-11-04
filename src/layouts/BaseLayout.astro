@@ -2,8 +2,6 @@
 import { ViewTransitions } from 'astro:transitions';
 import Sidebar from '../components/Sidebar.astro';
 import '../styles/global.css'; 
-// 1. 引入光标组件
-import CustomCursor from '../components/ui/CustomCursor.jsx';
 
 const { title } = Astro.props;
 ---
@@ -16,11 +14,7 @@ const { title } = Astro.props;
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <ViewTransitions />
   </head>
-  <body class="bg-rhine-bg text-rhine-dark font-sans" style="cursor: none;">
-    
-    <!-- 2. 放置光标组件，使用 client:only="react" -->
-    <!-- client:only 很重要，因为它完全依赖浏览器 API，不需要服务端渲染 -->
-    <CustomCursor client:only="react" />
+  <body class="bg-rhine-bg text-rhine-dark font-sans">
 
     <Sidebar />
 
