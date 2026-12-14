@@ -79,13 +79,28 @@ figcaption { display: grid; grid-template-columns: 25% 1fr; gap: 10px; margin-to
 .qr figcaption, .prose figcaption { display: block; margin-top: 12px }
 #stats { margin-top: 6px }
 .archive { grid-column: 4/-1; min-width: 0 }
-.archive input { appearance: none; width: 100%; border-bottom: 1px solid var(--blue); font-size: 22px; padding: 8px 0; margin-bottom: 16px }
-.archive input::placeholder { color: var(--secondary); opacity: 1 }
-.filters, .topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px }
-.filters > button, .date > button { padding-block: 10px }
-.filters button[aria-pressed=true] { font-weight: 500 }
+.search-field {
+  display: flex; align-items: center; gap: 12px; padding-inline: 16px 4px;
+  border: 1px solid var(--blue); color: var(--secondary); margin-bottom: 20px;
+}
+.search-field:focus-within { outline: 1px solid var(--blue) }
+.search-field input {
+  appearance: none; flex: 1; min-width: 0; height: 54px; font-size: 18px;
+  color: var(--ink); outline: none;
+}
+.search-field input::-webkit-search-cancel-button { display: none }
+.search-field input::placeholder { color: var(--secondary); opacity: 1 }
+.search-field button { display: grid; place-items: center; width: 44px; height: 44px }
+.filters, .topics { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px }
+.filter-name { width: 5.5em; font-weight: 500; color: var(--ink) }
+.filters label, .date > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer }
+.filters input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--secondary); cursor: pointer }
+.filters label:has(:checked) { font-weight: 500; color: var(--ink) }
+.clear { min-height: 44px; color: var(--secondary); font-size: 14px; text-decoration: underline }
 .date { position: relative; font-variant-numeric: tabular-nums }
-.date .label { margin-right: 10px }
+.date > button { color: var(--secondary) }
+.date > button span { font-weight: 500; color: var(--ink) }
+.date > button[aria-expanded=true] { text-decoration: underline }
 .calendar { position: absolute; z-index: 2; top: 100%; left: 0; padding: 10px; background: var(--paper); border: 1px solid var(--line) }
 .calendar .rdp-root {
   --rdp-accent-color: var(--secondary); --rdp-day_button-border-radius: 0;
@@ -94,7 +109,12 @@ figcaption { display: grid; grid-template-columns: 25% 1fr; gap: 10px; margin-to
   --rdp-selected-border: 1px solid var(--blue);
 }
 .calendar :is(.rdp-caption_label, .rdp-selected, .rdp-weekday) { font-weight: 500; font-size: inherit; opacity: 1 }
-.count { margin: 52px 0 12px }
+.result-head {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 40px;
+  min-height: 48px; border-bottom: 1px solid var(--line); font-weight: 500;
+}
+.result:first-of-type { border-top: 0 }
+.no-matches { padding-top: 24px }
 .result { display: grid; grid-template-columns: 1fr 3fr; gap: var(--gap); border-top: 1px solid var(--line); padding-block: 24px }
 .result time { padding-top: 5px }
 .result p { margin: 12px 0 20px }
@@ -149,6 +169,10 @@ pre code { font-size: inherit }
   .prose { margin: 42px 0 64px; font-size: 16px }
   .filters { position: relative; gap: 0 14px }
   .date { position: static }
+  .filter-name { width: 100%; margin-top: 10px }
+  .search-field { padding-left: 10px; gap: 8px; margin-bottom: 10px }
+  .search-field input { font-size: 16px }
+  .result-head { margin-top: 24px }
 }
 .friends { grid-column: 4/-1; list-style: none; padding: 0; margin: 0 }
 .friends a {
