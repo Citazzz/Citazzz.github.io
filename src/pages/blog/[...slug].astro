@@ -1,15 +1,29 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import { linkNotes } from '../../note-links.mjs';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+  const pages = linkNotes(posts);
+  return posts.map((post, i) => ({
+    params: { slug: post.slug },
+    props: { post, ...pages[i] },
+  }));
 }
 
-interface Props { post: CollectionEntry<'blog'> }
-const { post } = Astro.props;
-const { Content } = await post.render();
+interface Props {
+  post: CollectionEntry<'blog'>;
+  html: string;
+  backlinks: { url: string; title: string }[];
+}
+const { post, html, backlinks } = Astro.props;
+// Keep Astro's asset handling while rendering the resolved, per-note HTML.
+const { Content } = await render({
+  id: post.id, collection: post.collection, data: post.data,
+  filePath: post.filePath, rendered: { ...post.rendered, html },
+});
 const date = post.data.pubDate.toISOString().slice(0,10);
 ---
 <BaseLayout title={post.data.title}>
@@ -27,6 +41,16 @@ const date = post.data.pubDate.toISOString().slice(0,10);
     <div class="reading">
       <h1>{post.data.title}</h1>
       <div class="prose"><Content /></div>
+      {backlinks.length > 0 && (
+        <section class="references" aria-labelledby="references-label">
+          <h2 id="references-label">Referenced by <span>{String(backlinks.length).padStart(2, '0')}</span></h2>
+          <ol>
+            {backlinks.map(({ url, title }, index) => (
+              <li><a href={url}><span>{String(index + 1).padStart(2, '0')}</span>{title}</a></li>
+            ))}
+          </ol>
+        </section>
+      )}
       <a class="back ui" href="/blog">← All writing</a>
     </div>
   </article>
