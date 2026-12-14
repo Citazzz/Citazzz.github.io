@@ -3,12 +3,16 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import noteSyntax from './src/note-syntax.mjs';
 import figureCaptions from './src/figure-captions.mjs';
 
 export default defineConfig({
   site: 'https://citazzz.github.io',
   markdown: {
-    remarkPlugins: [figureCaptions],
+    remarkPlugins: [remarkMath, noteSyntax, figureCaptions],
+    rehypePlugins: [[rehypeKatex, { trust: false, errorColor: '#bf616a' }]],
     shikiConfig: {
       theme: {
         name: 'nord-gallery',

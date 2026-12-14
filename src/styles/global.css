@@ -188,3 +188,20 @@ pre code { font-size: inherit }
   nav { gap: clamp(12px, 4vw, 19px); font-size: 15px }
   .friends a { grid-template-columns: auto 1fr auto }
 }
+
+/* Reading room */
+.prose mark {
+  background: color-mix(in srgb, #88c0d0 36%, var(--paper));
+  color: var(--ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: 3rem }
+.prose .katex { font-size: 1.08em; color: var(--ink); overflow-wrap: normal }
+.prose .katex-display { margin: 1.8em 0; padding-block: .35em; overflow-x: auto }
+.prose .katex svg { max-width: none }
+.references { margin: 0 0 56px; font-family: var(--ui) }
+.references h2 { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; letter-spacing: -.01em }
+.references span { font-size: 14px; color: var(--secondary); font-variant-numeric: tabular-nums }
+.references ol { margin: 14px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px solid var(--line) }
+.references a { display: grid; grid-template-columns: 3em 1fr; align-items: baseline; padding-block: 10px; line-height: 1.55 }
