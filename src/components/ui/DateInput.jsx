@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CalendarDays } from 'lucide-react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 
@@ -30,7 +31,8 @@ export default function DateInput({ label, value, onChange }) {
     if (e.key === 'Escape') close();
   }}>
     <button ref={trigger} aria-expanded={open} onClick={() => setOpen(!open)}>
-      <span className="label">{label}</span> {value || 'YYYY-MM-DD'}
+      <CalendarDays size={16} strokeWidth={1.6} aria-hidden="true" />
+      <span>{label}</span> {value || 'Any date'}
     </button>
     {open && <div className="calendar">
       <DayPicker mode="single" selected={selected} defaultMonth={selected} autoFocus
