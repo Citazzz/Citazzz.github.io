@@ -1,78 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Terminal, Cpu, Activity, ArrowRight } from 'lucide-react';
-import DecodeText from '../components/ui/DecodeText.jsx';
-import SciCard from '../components/ui/SciCard.jsx'; // 引入新卡片
+import { getCollection } from 'astro:content';
+
+const [latest] = (await getCollection('blog')).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+// A sequence of equal ellipses, displaced along a sine wave.
+const lines = Array.from({ length: 47 }, (_, i) => {
+  const t = i / 46;
+  return {
+    x: 142 + 236 * t,
+    y: 181 - 44 * Math.sin(2 * Math.PI * (t - 0.5)),
+    angle: -44 + 88 * t,
+  };
+});
 ---
-
-<BaseLayout title="Dashboard">
-    <!-- Hero 区域 -->
-    <div class="mb-16 pt-10 relative">
-        <!-- 背景大字装饰 -->
-        <div class="absolute -top-10 -left-10 text-9xl font-black text-gray-200/50 select-none pointer-events-none z-0 opacity-30">
-            2025
-        </div>
-
-        <div class="relative z-10">
-            <div class="text-rhine-green font-mono text-sm mb-2 flex items-center gap-2">
-                <span class="w-2 h-2 bg-rhine-green rounded-full animate-pulse"></span>
-                SYSTEM_ONLINE
-            </div>
-            
-            <h1 class="text-5xl md:text-7xl font-black text-rhine-dark mb-6 tracking-tighter leading-[1.1]">
-                HELLO, WORLD.<br>
-                I AM <DecodeText client:load text="CITAZZZ" className="text-transparent bg-clip-text bg-gradient-to-r from-rhine-green to-emerald-600" delay={500} />
-            </h1>
-            
-            <p class="max-w-xl text-gray-500 text-lg leading-relaxed border-l-2 border-rhine-green pl-6">
-                北京大学元培学院计算机方向 2025 级本科生。
-                <br>这里是我的个人博客，记录算法、代码与生活。
-            </p>
-        </div>
+<BaseLayout title="Index">
+  <section class="grid hero">
+    <div class="intro">
+      <h1>Citazzz</h1>
+      <div class="affiliation ui" lang="en">
+        Computer Science<br />
+        Yuanpei College, Peking University<br />
+        Beijing, 2025–
+      </div>
+      <p>北京大学元培学院 2025 级本科生。<br />在这里记录算法、代码与生活。</p>
     </div>
-
-    <!-- 数据卡片区：使用 SciCard -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <SciCard href="/blog" className="p-8 h-64 flex flex-col justify-between group">
-            <div>
-                <div class="mb-4 text-gray-400 group-hover:text-rhine-green transition-colors">
-                    <Terminal size={32} />
-                </div>
-                <h3 class="text-2xl font-bold mb-2 text-rhine-dark">Archives</h3>
-                <p class="text-sm text-gray-500">查阅技术笔记与算法题解。</p>
-            </div>
-            <div class="flex justify-end">
-                <ArrowRight className="text-gray-300 group-hover:text-rhine-green group-hover:translate-x-2 transition-all" />
-            </div>
-        </SciCard>
-
-        <SciCard href="/profile" className="p-8 h-64 flex flex-col justify-between group">
-            <div>
-                <div class="mb-4 text-gray-400 group-hover:text-rhine-green transition-colors">
-                    <Cpu size={32} />
-                </div>
-                <h3 class="text-2xl font-bold mb-2 text-rhine-dark">Operator Data</h3>
-                <p class="text-sm text-gray-500">查看个人技能栈与项目履历。</p>
-            </div>
-            <div class="flex justify-end">
-                <ArrowRight className="text-gray-300 group-hover:text-rhine-green group-hover:translate-x-2 transition-all" />
-            </div>
-        </SciCard>
-
-        <!-- Github 卡片：保持深色背景以示区别，但加上 SciCard 的装饰 -->
-        <SciCard href="https://github.com/Citazzz" className="p-8 h-64 flex flex-col justify-between group !bg-rhine-dark !border-rhine-dark">
-            <div>
-                <div class="mb-4 text-rhine-green">
-                    <Activity size={32} />
-                </div>
-                <h3 class="text-2xl font-bold mb-2 text-white">GitHub Activity</h3>
-                <p class="text-sm text-gray-400">链接至远程代码仓库。</p>
-            </div>
-            <div class="flex justify-end">
-                <ArrowRight className="text-rhine-green group-hover:translate-x-2 transition-all" />
-            </div>
-        </SciCard>
-
-    </div>
+    <figure class="study">
+      <svg viewBox="0 0 520 362" role="img" aria-label="47 个等大的椭圆沿正弦曲线排列，交叠成扭转的带状结构" fill="none" stroke="currentColor" stroke-width="1.35">
+        {lines.map(({ x, y, angle }) => (
+          <ellipse cx={x} cy={y} rx="56" ry="138" transform={`rotate(${angle} ${x} ${y})`} />
+        ))}
+      </svg>
+      <figcaption lang="en">
+        <span>Fig. 01</span>
+        <span><strong>Interval Study</strong>, 2026<br />Vector drawing, 47 ellipses</span>
+      </figcaption>
+    </figure>
+  </section>
+  {latest && (
+    <section class="grid latest">
+      <h2 class="label">Latest writing</h2>
+      <a class="article-link ui" href={`/blog/${latest.slug}`}>{latest.data.title}</a>
+      <time datetime={latest.data.pubDate.toISOString().slice(0,10)}>{latest.data.pubDate.toISOString().slice(0,10)}</time>
+      <a class="all ui" href="/blog">All writing →</a>
+    </section>
+  )}
 </BaseLayout>

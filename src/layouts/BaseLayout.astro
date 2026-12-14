@@ -1,32 +1,38 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
-import Sidebar from '../components/Sidebar.astro';
-import '../styles/global.css'; 
+import '../styles/global.css';
+const mark = '/favicon.svg';
 
 const { title } = Astro.props;
+const path = Astro.url.pathname;
+const pages = [['Index', '/'], ['Writing', '/blog'], ['Profile', '/profile'], ['Friends', '/friends']];
 ---
-
+<!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{title} // CITAZZZ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <ViewTransitions />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eceff4" />
+    <link rel="icon" href={mark} type="image/svg+xml" />
+    <title>{title} — Citazzz</title>
   </head>
-  <body class="bg-rhine-bg text-rhine-dark font-sans">
-
-    <Sidebar />
-
-    <main class="md:pl-64 min-h-screen flex flex-col transition-all duration-300">
-        <div class="flex-1 p-6 md:p-12 max-w-5xl mx-auto w-full pt-20 md:pt-12">
-            <slot /> 
-        </div>
-        
-        <footer class="py-8 text-center text-xs text-gray-400 font-mono border-t border-gray-200 mx-6 md:mx-12">
-            © 2025 CITAZZZ // PEKING UNIVERSITY
-        </footer>
-    </main>
-
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="frame mast ui" lang="en">
+      <a class="identity" href="/" aria-label="Citazzz home">
+        <img src={mark} width="28" height="28" alt="" />
+        <span>Personal Archive</span>
+      </a>
+      <nav aria-label="Main">
+        {pages.map(([name, href]) => (
+          <a href={href} aria-current={(path === href || (href !== '/' && path.startsWith(href + '/'))) ? 'page' : undefined}>{name}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class="frame"><slot /></main>
+    <footer class="frame foot ui" lang="en">
+      <span>© {new Date().getFullYear()} Citazzz</span>
+      <div><a href="mailto:citazzz@outlook.com">Email</a>
+      <a href="https://github.com/Citazzz">GitHub ↗</a></div>
+    </footer>
   </body>
 </html>

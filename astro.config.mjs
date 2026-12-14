@@ -1,16 +1,29 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import figureCaptions from './src/figure-captions.mjs';
 
-// https://astro.build/config
 export default defineConfig({
-  site:'https://Citazzz.github.io',
+  site: 'https://citazzz.github.io',
+  markdown: {
+    remarkPlugins: [figureCaptions],
+    shikiConfig: {
+      theme: {
+        name: 'nord-gallery',
+        type: 'light',
+        colors: { 'editor.background': '#e5e9f0', 'editor.foreground': '#2e3440' },
+        settings: [
+          { scope: ['comment', 'punctuation'], settings: { foreground: '#4c566a' } },
+          { scope: ['keyword', 'storage', 'entity.name.function'], settings: { foreground: '#395779' } },
+          { scope: ['string', 'constant'], settings: { foreground: '#386166' } },
+        ],
+      },
+    },
+  },
   integrations: [react(), sitemap()],
-
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+  },
 });

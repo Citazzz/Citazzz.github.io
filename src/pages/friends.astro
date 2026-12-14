@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const friends = [
+  { name: 'Love Miku -w-', site: 'Bilibili', url: 'https://space.bilibili.com/399918500' },
+];
+---
+<BaseLayout title="Friends">
+  <section class="page grid" lang="en">
+    <h1>Friends</h1>
+    <ol class="friends ui">
+      {friends.map(({ name, site, url }, index) => (
+        <li>
+          <a href={url}>
+            <span class="label">{String(index + 1).padStart(2, '0')}</span>
+            <span class="friend-name">{name}</span>
+            <span class="label">{site} ↗</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>
