@@ -3,15 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 const [latest] = (await getCollection('blog')).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-// A sequence of equal ellipses, displaced along a sine wave.
-const lines = Array.from({ length: 47 }, (_, i) => {
-  const t = i / 46;
-  return {
-    x: 142 + 236 * t,
-    y: 181 - 44 * Math.sin(2 * Math.PI * (t - 0.5)),
-    angle: -44 + 88 * t,
-  };
-});
 ---
 <BaseLayout title="Index">
   <section class="grid hero">
@@ -25,14 +16,10 @@ const lines = Array.from({ length: 47 }, (_, i) => {
       <p>北京大学元培学院 2025 级本科生。<br />在这里记录算法、代码与生活。</p>
     </div>
     <figure class="study">
-      <svg viewBox="0 0 520 362" role="img" aria-label="47 个等大的椭圆沿正弦曲线排列，交叠成扭转的带状结构" fill="none" stroke="currentColor" stroke-width="1.35">
-        {lines.map(({ x, y, angle }) => (
-          <ellipse cx={x} cy={y} rx="56" ry="138" transform={`rotate(${angle} ${x} ${y})`} />
-        ))}
-      </svg>
+      <img src="/after-hours.svg" width="400" height="300" alt="粉色小兔子独自坐在安静的展厅里，望着墙上的蓝色月景画。" />
       <figcaption lang="en">
         <span>Fig. 01</span>
-        <span><strong>Interval Study</strong>, 2026<br />Vector drawing, 47 ellipses</span>
+        <span><strong>After Hours</strong>, 2026<br />Digital illustration</span>
       </figcaption>
     </figure>
   </section>
